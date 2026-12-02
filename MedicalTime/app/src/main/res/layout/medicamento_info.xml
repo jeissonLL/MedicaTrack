@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".MedicamentoInfoFragment"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent">
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/medicamento_info_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurface"
+        android:orientation="vertical">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/icon_medicamento"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:src="@drawable/icon_pending_checked"
+            android:layout_margin="@dimen/small_dim"
+            android:layout_width="match_parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Medicatrack.cornedShape"
+            android:background="?attr/colorSurfaceVariant"
+            android:layout_height="200dp"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/small_dim"
+            android:layout_marginEnd="@dimen/small_dim"
+            android:layout_marginBottom="@dimen/small_dim"
+            android:backgroundTint="?attr/colorSurface"
+            android:elevation="@dimen/small_dim"
+            app:cardCornerRadius="@dimen/small_dim">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:id="@+id/nameText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/default_dim"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:text="Ibuprofeno"
+                    android:textAppearance="?attr/textAppearanceHeadline4"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/editarButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:layout_marginEnd="@dimen/default_dim"
+                    android:text="Editar"
+                    android:visibility="invisible"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/deleteButton"
+                    style="?attr/materialIconButtonFilledStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:layout_marginEnd="@dimen/default_dim"
+                    android:backgroundTint="?attr/colorError"
+                    app:icon="@drawable/icon_delete"
+                    app:layout_constraintEnd_toStartOf="@id/editarButton"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/descripcionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/default_dim"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:text="Descripción"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/nameText" />
+
+                <TextView
+                    android:id="@+id/descripcion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/default_dim"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:text="Este medicamento se utiliza para tratar los dolores\nde cabeza y derivados"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/descripcionTitle" />
+
+                <com.google.android.material.divider.MaterialDivider
+                    android:id="@+id/divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/default_dim"
+                    android:layout_marginTop="@dimen/default_dim"
+                    android:layout_marginEnd="@dimen/default_dim"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/descripcion" />
+
+                <ImageView
+                    android:id="@+id/icon_caracteristicas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/default_dim"
+                    android:layout_marginTop="@dimen/default_dim"
+                    android:src="@drawable/icon_medication"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/divider" />
+
+                <TextView
+                    android:id="@+id/caracteristicasTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/small_dim"
+                    android:layout_marginTop="@dimen/default_dim"
+                    android:text="Características"
+                    android:textAppearance="?attr/textAppearanceBody1"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    app:layout_constraintStart_toEndOf="@id/icon_caracteristicas"
+                    app:layout_constraintTop_toBottomOf="@id/divider" />
+
+                <TextView
+                    android:id="@+id/concentracionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/default_dim"
+                    android:layout_marginTop="@dimen/default_dim"
+                    android:text="Concentración"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/caracteristicasTitle" />
+
+                <TextView
+                    android:id="@+id/formaTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="148dp"
+                    android:layout_marginTop="@dimen/default_dim"
+                    android:text="Forma"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@+id/concentracionTitle"
+                    app:layout_constraintTop_toBottomOf="@id/caracteristicasTitle" />
+
+                <TextView
+                    android:id="@+id/colorTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="76dp"
+                    android:layout_marginTop="16dp"
+                    android:text="Vía administración"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@+id/formaValor"
+                    app:layout_constraintTop_toBottomOf="@id/caracteristicasTitle" />
+
+                <TextView
+                    android:id="@+id/concentracionValor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:text="600 mg"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@id/concentracionTitle"
+                    app:layout_constraintTop_toBottomOf="@id/concentracionTitle" />
+
+                <TextView
+                    android:id="@+id/formaValor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:text="Cápsula"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@id/formaTitle"
+                    app:layout_constraintTop_toBottomOf="@id/formaTitle" />
+
+                <TextView
+                    android:id="@+id/colorValor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:text="Rojo"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@id/colorTitle"
+                    app:layout_constraintTop_toBottomOf="@id/colorTitle" />
+
+                <ImageView
+                    android:id="@+id/icon_consumo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/default_dim"
+                    android:layout_marginTop="@dimen/long_dim"
+                    android:src="@drawable/icon_date"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/concentracionValor" />
+
+                <TextView
+                    android:id="@+id/consumoTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/small_dim"
+                    android:layout_marginTop="@dimen/long_dim"
+                    android:text="Calendario"
+                    android:textAppearance="?attr/textAppearanceBody1"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    app:layout_constraintStart_toEndOf="@id/icon_consumo"
+                    app:layout_constraintTop_toBottomOf="@id/concentracionValor" />
+
+
+                <TextView
+                    android:id="@+id/frecuenciaTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/default_dim"
+                    android:layout_marginTop="@dimen/default_dim"
+                    android:text="Frecuencia"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/icon_consumo" />
+
+
+                <TextView
+                    android:id="@+id/ultimoTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/default_dim"
+                    android:text="Último"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintEnd_toStartOf="@id/proximoTitle"
+                    app:layout_constraintStart_toEndOf="@id/frecuenciaTitle"
+                    app:layout_constraintTop_toBottomOf="@id/icon_consumo" />
+
+                <TextView
+                    android:id="@+id/proximoTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/default_dim"
+                    android:layout_marginEnd="@dimen/long_dim"
+                    android:text="Próximo"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/icon_consumo" />
+
+                <TextView
+                    android:id="@+id/frecuenciaValor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:text="Intervalo regular"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@id/frecuenciaTitle"
+                    app:layout_constraintTop_toBottomOf="@id/frecuenciaTitle" />
+
+                <TextView
+                    android:id="@+id/ultimoValor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:text="Hace 3 días"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@id/ultimoTitle"
+                    app:layout_constraintTop_toBottomOf="@id/ultimoTitle" />
+
+                <TextView
+                    android:id="@+id/proximoValor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:text="Cada día"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@id/proximoTitle"
+                    app:layout_constraintTop_toBottomOf="@id/proximoTitle" />
+
+
+                <TextView
+                    android:id="@+id/horaTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/default_dim"
+                    android:text="Hora"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@id/ultimoTitle"
+                    app:layout_constraintTop_toBottomOf="@id/ultimoValor" />
+
+
+                <TextView
+                    android:id="@+id/horaValor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:text="10:30 AM"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@id/horaTitle"
+                    app:layout_constraintTop_toBottomOf="@id/horaTitle" />
+
+                <TextView
+                    android:id="@+id/comienzoTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/default_dim"
+                    android:text="Comienzo"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@id/frecuenciaTitle"
+                    app:layout_constraintTop_toBottomOf="@id/frecuenciaValor" />
+
+
+                <TextView
+                    android:id="@+id/comienzoValor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:text="10:30 AM"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintStart_toStartOf="@id/comienzoTitle"
+                    app:layout_constraintTop_toBottomOf="@id/comienzoTitle" />
+
+
+                <TextView
+                    android:id="@+id/totalTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/default_dim"
+                    android:text="Total"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/horaValor" />
+
+                <TextView
+                    android:id="@+id/totalValor"
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="@dimen/default_dim"
+                    android:layout_marginTop="@dimen/small_dim"
+                    android:layout_marginEnd="@dimen/default_dim"
+                    android:layout_marginBottom="@dimen/default_dim"
+                    android:background="?attr/colorTertiaryContainer"
+                    android:gravity="center"
+                    android:text="8"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnTertiaryContainer"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="@id/totalTitle"
+                    app:layout_constraintStart_toStartOf="@id/totalTitle"
+                    app:layout_constraintTop_toBottomOf="@id/totalTitle" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+</androidx.core.widget.NestedScrollView>
